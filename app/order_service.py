@@ -70,6 +70,6 @@ class OrderService:
             "transaction_id": payment.get("transaction_id"),
         }
         order_id = self.db.save_order(order)
-        self.db.update_stock(product_id, quantity)
+        self.db.update_stock(product_id, stock - quantity)
 
         return {"order_id": order_id, "total": total, "status": "CONFIRMED"}
